@@ -14,16 +14,18 @@ Navigate to the extracted GBNC-main directory.
 
 Install the required libraries:
 
-pip install torch torch_geometric numpy pandas networkx igraph leidenalg
+pip install torch torch_geometric numpy pandas networkx igraph leidenalg  psutil
 
 Additional METIS dependencies may be required.
 
 Run the Leiden implementation:
 
-python main_leiden.py --dataset cora
+python main_leiden.py --dataset cora --ball_r 0.5 --epochs 200
 
 Run the METIS implementation:
+python main_metis.py --dataset cora --ball_r 0.5 --epochs 200
 
-python main_metis.py --dataset cora
+Run Baseline modified to include metrics
+python main.py --dataset cora --ball_r 0.5 --epochs 200
 
 Available datasets: cora, citeseer, pubmed, cs, and physics. Change the dataset parameter to run the other datasets.
